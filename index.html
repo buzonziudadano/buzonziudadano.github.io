@@ -53,18 +53,20 @@
     var STREAM='https://stream.halabedi.eus/1A';
     var a=document.getElementById('irratia'), big=document.getElementById('zzBig'), mini=document.getElementById('zzMini');
     var on=false, msg=null;
-    // Programa: asteartea 21:00-22:00, Euskal Herriko ordua
-    function emanaldian(){
+    // Programa: asteartea 21:00-22:00 zuzenean, igandea 15:00-16:00 diferituan (Euskal Herriko ordua)
+    function emanaldia(){
       var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',hour12:false}).formatToParts(new Date());
       var d=p.find(function(x){return x.type==='weekday'}).value, h=+p.find(function(x){return x.type==='hour'}).value;
-      return d==='Tue' && h===21;
+      if(d==='Tue' && h===21) return 'Zuzenean orain';
+      if(d==='Sun' && h===15) return 'Orain irratian';
+      return null;
     }
     function draw(){
-      var live=emanaldian();
-      big.hidden=!live; mini.hidden=live;
+      var live=emanaldia();
+      big.hidden=!live; mini.hidden=!!live;
       [big,mini].forEach(function(b){
         b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
-        b.querySelector('.txt').textContent = msg || (on ? 'Gelditu' : (b===big ? 'Zuzenean orain' : 'Hala Bedi zuzenean'));
+        b.querySelector('.txt').textContent = msg || (on ? 'Gelditu' : (b===big ? live : 'Hala Bedi zuzenean'));
       });
     }
     function toggle(){
