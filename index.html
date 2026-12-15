@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%}
+  html,body{margin:0}
   body{
     background:#f7f5e8;
     background-image:radial-gradient(ellipse at center,#fbfaf2 0%,#f7f5e8 50%,#ecead0 100%);
@@ -36,6 +36,22 @@
   [hidden]{display:none!important}
   @keyframes pulse{50%{opacity:.25}}
   nav a.kexa:hover,nav a.kexa:focus-visible{background:#151515}
+  #saioak{width:min(720px,92vw); margin:0 0 56px}
+  #saioak h2{margin:0 0 14px; text-align:center; font-size:clamp(15px,2.4vw,20px); letter-spacing:.32em; text-transform:uppercase}
+  #saioak ol{list-style:none; margin:0; padding:0; border-top:2px solid #151515}
+  #saioak li{border-bottom:2px solid #151515}
+  .saio{display:flex; align-items:baseline; gap:14px; width:100%; padding:12px 8px; background:none; border:0; cursor:pointer; font:inherit; font-weight:700; color:inherit; text-align:left}
+  .saio:hover,.saio:focus-visible{background:#151515; color:#f6f4e6; outline:none}
+  .saio .ik{flex:none; width:1.4em; color:#d8322a}
+  .saio .data{flex:none}
+  .saio .izen{flex:1; color:#5b574f}
+  .saio:hover .izen,.saio:focus-visible .izen{color:inherit}
+  .jok{display:flex; align-items:center; gap:12px; padding:2px 8px 14px; font-size:14px; font-weight:700}
+  .jok input{flex:1; min-width:60px; accent-color:#d8322a}
+  .jok a{color:#c82d23; letter-spacing:.12em; text-transform:uppercase}
+  .jok .err{color:#c82d23}
+  #saioGehiago{display:block; margin:14px auto 0; font-family:inherit; font-weight:700; font-size:13px; letter-spacing:.22em; text-transform:uppercase; background:none; border:0; cursor:pointer; color:#5b574f}
+  #saioGehiago:hover,#saioGehiago:focus-visible{color:#c82d23; outline:none}
 </style>
 </head>
 <body>
@@ -47,6 +63,11 @@
     <a href="https://halabedi.eus" target="_blank" rel="noopener">Hala Bedi irratia</a>
   </nav>
   <button id="zzMini" class="zz" type="button" aria-pressed="false"><span class="dot"></span><span class="txt">Hala Bedi zuzenean</span></button>
+  <section id="saioak" hidden>
+    <h2>Aurreko saioak</h2>
+    <ol></ol>
+    <button id="saioGehiago" type="button" hidden>Saio guztiak ikusi</button>
+  </section>
   <audio id="irratia" preload="none"></audio>
   <script>
   (function(){
@@ -77,6 +98,75 @@
     }
     big.addEventListener('click',toggle); mini.addEventListener('click',toggle);
     draw(); setInterval(draw,30000);
+  })();
+  </script>
+  <script>
+  // Aurreko saioak: GitHub-eko "saioak" release-ko MP3ak irakurtzen ditu (izena: AAAA-HH-EE_izenburua.mp3)
+  (function(){
+    var API='https://api.github.com/repos/buzonziudadano/buzonziudadano.github.io/releases/tags/saioak', ERAKUTSI=6;
+    var HILAK=['urtarrilaren','otsailaren','martxoaren','apirilaren','maiatzaren','ekainaren','uztailaren','abuztuaren','irailaren','urriaren','azaroaren','abenduaren'];
+    var sek=document.getElementById('saioak'), ol=sek.querySelector('ol'), gehiago=document.getElementById('saioGehiago');
+    var irratia=document.getElementById('irratia'), a=new Audio(), uneko=null, arrastaka=false;
+    a.preload='none';
+
+    function saioa(x){
+      var m=x.name.match(/^(\d{4})-(\d{2})-(\d{2})[ ._-]*(.*)\.mp3$/i), izen;
+      if(m){ izen=m[4].replace(/[._]+/g,' ').trim(); return {gako:m[1]+m[2]+m[3], data:m[1]+'ko '+HILAK[+m[2]-1]+' '+(+m[3])+'a', izen:izen, url:x.browser_download_url}; }
+      return {gako:x.created_at.slice(0,10).replace(/-/g,''), data:'', izen:x.name.replace(/\.mp3$/i,'').replace(/[._]+/g,' '), url:x.browser_download_url};
+    }
+    function ordua(t){ if(!isFinite(t)) return '--:--'; t=Math.floor(t); var h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60; return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s; }
+    function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+
+    function errenkada(s){
+      var li=el('li'), b=el('button','saio'), ik=el('span','ik','\u25B6'), jok=el('div','jok');
+      var den=el('span','den','0:00'), r=el('input'), guzt=el('span','guzt','--:--'), d=el('a',null,'Deskargatu');
+      b.type='button'; b.setAttribute('aria-expanded','false');
+      b.append(ik, el('span','data',s.data), el('span','izen',s.izen));
+      r.type='range'; r.min=0; r.max=1000; r.value=0; r.setAttribute('aria-label','Posizioa');
+      d.href=s.url; d.download='';
+      jok.hidden=true; jok.append(den,r,guzt,d);
+      li.append(b,jok);
+      li.ui={b:b,ik:ik,jok:jok,den:den,r:r,guzt:guzt,url:s.url};
+      b.addEventListener('click',function(){
+        if(uneko===li){ a.paused ? a.play() : a.pause(); return; }
+        if(uneko){ uneko.ui.jok.hidden=true; uneko.ui.ik.textContent='\u25B6'; uneko.ui.b.setAttribute('aria-expanded','false'); }
+        uneko=li; jok.hidden=false; b.setAttribute('aria-expanded','true');
+        var e=jok.querySelector('.err'); if(e) e.remove();
+        a.src=s.url; a.play().catch(function(){});
+      });
+      r.addEventListener('input',function(){ arrastaka=true; if(uneko===li && isFinite(a.duration)) den.textContent=ordua(r.value/1000*a.duration); });
+      r.addEventListener('change',function(){ arrastaka=false; if(uneko===li && isFinite(a.duration)) a.currentTime=r.value/1000*a.duration; });
+      return li;
+    }
+
+    a.addEventListener('play',function(){
+      if(uneko) uneko.ui.ik.textContent='\u275A\u275A';
+      if(!irratia.paused){ var big=document.getElementById('zzBig'), mini=document.getElementById('zzMini'); (big.hidden?mini:big).click(); }
+    });
+    a.addEventListener('pause',function(){ if(uneko) uneko.ui.ik.textContent='\u25B6'; });
+    a.addEventListener('loadedmetadata',function(){ if(uneko) uneko.ui.guzt.textContent=ordua(a.duration); });
+    a.addEventListener('timeupdate',function(){
+      if(!uneko || arrastaka) return;
+      uneko.ui.den.textContent=ordua(a.currentTime);
+      if(isFinite(a.duration)) uneko.ui.r.value=Math.round(a.currentTime/a.duration*1000);
+    });
+    a.addEventListener('error',function(){
+      if(!uneko || !a.getAttribute('src')) return;
+      if(!uneko.ui.jok.querySelector('.err')) uneko.ui.jok.insertBefore(el('span','err','Ezin da entzun hemen, deskargatu'), uneko.ui.jok.lastChild);
+    });
+    irratia.addEventListener('play',function(){ a.pause(); });
+
+    fetch(API).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(rel){
+      var saioak=rel.assets.filter(function(x){ return /\.mp3$/i.test(x.name); }).map(saioa)
+        .sort(function(x,y){ return x.gako<y.gako ? 1 : x.gako>y.gako ? -1 : 0; });
+      if(!saioak.length) return;
+      saioak.forEach(function(s,i){ var li=errenkada(s); if(i>=ERAKUTSI) li.hidden=true; ol.appendChild(li); });
+      if(saioak.length>ERAKUTSI){
+        gehiago.hidden=false;
+        gehiago.addEventListener('click',function(){ [].forEach.call(ol.children,function(li){ li.hidden=false; }); gehiago.hidden=true; });
+      }
+      sek.hidden=false;
+    }).catch(function(e){ console.warn('Saioak ezin kargatu:',e); });
   })();
   </script>
   <script data-goatcounter="https://buzonziudadano.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
