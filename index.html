@@ -136,8 +136,12 @@ $('titleText').textContent=item.name;$('count').textContent=list.length+' SAIO'
 $('bars').innerHTML=Array.from({length:64},(_,j)=>'<i style="height:'+Math.round(10+85*Math.abs(Math.sin(j*23+i)*Math.cos(j*.17)))+'%"></i>').join('')
 progress();if(start)run()}
 function run(){a.play().catch(e=>{if(e.name==='NotAllowedError')itxaron();else if(e.name!='AbortError')$('time').textContent='Ezin da entzun'})}
-// Nabigatzaileak soinuarekin automatikoki ez badu uzten, lehen klikean edo teklan hasten da (erroilua, zuzenekoa eta estekak izan ezik)
-function itxaron(){$('play').classList.add('deika');const f=e=>{document.removeEventListener('click',f,true);document.removeEventListener('keydown',f,true);if(e.target.closest&&e.target.closest('#saioak,#zzBig,#zzMini,a'))return;if(a.paused)run()};document.addEventListener('click',f,true);document.addEventListener('keydown',f,true)}
+// Nabigatzaileak soinuarekin automatikoki ez badu uzten, lehen klikean edo teklan hasten da (kontrolak, zuzenekoa eta estekak izan ezik)
+let itxaroten=null
+function itxaron(){$('play').classList.add('deika');if(itxaroten)return
+ itxaroten=e=>{if(e.target.closest&&e.target.closest('button,input,a,#wheel,#zzBig,#zzMini'))return;if(a.paused)run()}
+ document.addEventListener('click',itxaroten,true);document.addEventListener('keydown',itxaroten,true)}
+a.addEventListener('playing',()=>{if(itxaroten){document.removeEventListener('click',itxaroten,true);document.removeEventListener('keydown',itxaroten,true);itxaroten=null}})
 a.onplay=a.onpause=()=>{$('play').classList.remove('deika');$("play").classList.toggle("playing",!a.paused);$("play").textContent=a.paused?'▶':'Ⅱ';$('play').ariaLabel=a.paused?'Entzun':'Gelditu'}
 a.addEventListener('play',()=>{if(!irratia.paused){var big=document.getElementById('zzBig'),mini=document.getElementById('zzMini');(big.hidden?mini:big).click()}})
 irratia.addEventListener('play',()=>a.pause())
