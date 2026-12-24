@@ -262,6 +262,86 @@ select(0,true)
     }
   })();
   </script>
+<!-- GABONAK: apaingarri geruza. Datetatik kanpo ez da ezer kargatzen. Aurrebista: ?gabonak=1 -->
+<template id="gabonak">
+<style>
+  h1{position:relative}
+  #gb-logo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .gb-argi{animation:gb-argi var(--t) ease-in-out var(--d) infinite}
+  @keyframes gb-argi{0%,35%,100%{opacity:1}62%,75%{opacity:.08}}
+  @media (prefers-reduced-motion:reduce){.gb-argi{animation:none}}
+</style>
+<svg id="gb-logo" viewBox="0 0 890 440" aria-hidden="true">
+  <defs>
+    <filter id="gb-tinta" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="u"/>
+      <feDisplacementMap in="SourceGraphic" in2="u" scale="3.5" result="s"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="9"/>
+      <feColorMatrix values="0 0 0 0 .97  0 0 0 0 .96  0 0 0 0 .9  9 0 0 0 -6"/>
+      <feComposite in2="s" operator="in" result="g"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="g"/></feMerge>
+    </filter>
+    <radialGradient id="gb-g1"><stop offset="0" stop-color="#e2382c" stop-opacity=".55"/><stop offset="1" stop-color="#e2382c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gb-g2"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gb-g3"><stop offset="0" stop-color="#2fa84f" stop-opacity=".55"/><stop offset="1" stop-color="#2fa84f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- elurra zisternaren gainean -->
+  <g filter="url(#gb-tinta)" fill="#fffef8" stroke="#151515" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M20 90C17 80 27 68 36 60C50 50 72 53 84 56C94 58 101 63 100 70C97 75 90 71 85 74C81 77 82 86 77 86C72 86 73 77 67 77C61 77 63 98 56 98C49 98 52 82 46 82C40 82 41 90 35 91C31 92 31 101 26 100C22 99 21 95 20 90Z"/>
+    <path d="M154 70C153 63 162 58 172 56C186 52 204 53 213 60C221 68 229 80 226 90C225 97 218 98 217 92C216 85 211 81 207 83C202 86 205 102 198 102C191 102 194 82 188 80C183 78 183 88 178 88C172 88 175 77 169 75C164 74 156 75 154 70Z"/>
+  </g>
+  <!-- pinua, komuneko zulotik ateratzen -->
+  <clipPath id="gb-zuloa"><path d="M0 0H250V262H174A51 22 0 0 1 72 262H0Z"/></clipPath>
+  <g clip-path="url(#gb-zuloa)"><g filter="url(#gb-tinta)" stroke-linejoin="round">
+    <path d="M115 238H131L133 290H113Z" fill="#8a5a34" stroke="#f7f5e8" stroke-width="3"/>
+    <path d="M123 188Q144 222 183 239Q173 252 163 242Q153 252 143 242Q133 252 123 242Q113 252 103 242Q93 252 83 242Q73 252 63 239Q102 222 123 188ZM123 156Q140 189 171 205Q161 218 152 208Q142 218 133 208Q123 218 113 208Q104 218 94 208Q85 218 75 205Q106 189 123 156ZM123 126Q135 156 158 171Q149 184 140 174Q132 184 123 174Q114 184 106 174Q97 184 88 171Q111 156 123 126ZM123 104L127.500 115L139 116L130 123.500L133 135L123 128.500L113 135L116 123.500L107 116L118.500 115Z" fill="#f7f5e8" stroke="#f7f5e8" stroke-width="9"/>
+    <g fill="#23693a" stroke="#123d20" stroke-width="2.5"><path d="M123 188Q144 222 183 239Q173 252 163 242Q153 252 143 242Q133 252 123 242Q113 252 103 242Q93 252 83 242Q73 252 63 239Q102 222 123 188Z"/><path d="M123 156Q140 189 171 205Q161 218 152 208Q142 218 133 208Q123 218 113 208Q104 218 94 208Q85 218 75 205Q106 189 123 156Z"/><path d="M123 126Q135 156 158 171Q149 184 140 174Q132 184 123 174Q114 184 106 174Q97 184 88 171Q111 156 123 126Z"/></g>
+    <circle cx="92" cy="230" r="5" fill="#e2382c"/><circle cx="121" cy="236" r="5" fill="#fffef8"/><circle cx="152" cy="228" r="5" fill="#e2382c"/><circle cx="106" cy="212" r="5" fill="#fffef8"/><circle cx="138" cy="214" r="5" fill="#e2382c"/><circle cx="98" cy="196" r="5" fill="#e2382c"/><circle cx="124" cy="192" r="5" fill="#fffef8"/><circle cx="147" cy="198" r="5" fill="#fffef8"/><circle cx="112" cy="170" r="5" fill="#fffef8"/><circle cx="133" cy="164" r="5" fill="#e2382c"/><circle cx="121" cy="148" r="5" fill="#e2382c"/>
+    <path d="M123 104L127.500 115L139 116L130 123.500L133 135L123 128.500L113 135L116 123.500L107 116L118.500 115Z" fill="#e2382c"/>
+  </g></g>
+  <!-- ikatz zakua -->
+  <g filter="url(#gb-tinta)" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#cf3a2b"><path d="M205 350L197 316L217 311L225 348Z"/><path d="M224 350L227 322L243 324L241 352Z"/></g>
+    <g fill="#151515">
+      <path d="M194 350L198 337L210 332L219 340L217 356Z"/><path d="M213 352L216 334L230 328L239 338L236 356Z"/><path d="M232 354L236 342L245 341L249 352L244 358Z"/>
+    </g>
+    <path d="M192 349Q219 361 247 350Q249 358 243 365Q264 378 273 401Q280 424 266 430Q226 436 194 430Q183 425 185 402Q188 380 196 366Q190 358 192 349Z" fill="#f4eedb" stroke="#151515" stroke-width="4.5"/>
+    <path d="M197 366Q219 374 242 366M202 372L198 386M214 374L213 384M230 373L235 386M194 420Q200 424 208 424M262 412Q262 420 256 424" fill="none" stroke="#151515" stroke-width="2.5"/>
+    <g fill="#151515">
+      <path d="M277 431L275 417L285 408L298 411L303 423L297 432Z"/><path d="M322 432L320 422L328 416L338 421L338 431Z"/><path d="M292 409L295 400L304 399L309 408L302 413Z"/>
+    </g>
+    <path d="M303 431L308 415L327 420L321 436Z" fill="#cf3a2b"/>
+    <path d="M281 418L288 414M299 404L303 403M326 422L330 420M203 340L209 337M221 338L229 334" stroke="#f7f5e8" stroke-width="2" fill="none"/>
+  </g>
+  <g id="gb-girlanda"></g>
+</svg>
+</template>
+<script>
+(function(){
+  var HASI='2026-12-24', BUKATU='2027-01-06'; // biak barne, Euskal Herriko ordua
+  var gaur=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  if((gaur<HASI||gaur>BUKATU) && !/[?&]gabonak=1/.test(location.search)) return;
+  var t=document.getElementById('gabonak').content.cloneNode(true), h1=document.querySelector('h1');
+  document.head.append(t.querySelector('style')); h1.append(t.querySelector('svg'));
+
+  // Girlanda: bi uhin, [x0,y0, kontrol x,y, x1,y1, bonbilla kopurua]
+  var g='';
+  [[236,20,388,84,540,8,8],[540,8,714,36,884,8,9]].forEach(function(u,k){
+    g+='<path d="M'+u[0]+' '+u[1]+'Q'+u[2]+' '+u[3]+' '+u[4]+' '+u[5]+'" fill="none" stroke="#151515" stroke-width="3.5" stroke-linecap="round"/>';
+    for(var i=0;i<u[6];i++){
+      var s=(i+.5)/u[6], r=1-s, x=r*r*u[0]+2*r*s*u[2]+s*s*u[4], y=r*r*u[1]+2*r*s*u[3]+s*s*u[5];
+      var n=(i+k*8)%3, a=((i*37+k*11)%17-8);
+      g+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+a+')">'
+        +'<path d="M0 6C-7 9-7 19 0 23C7 19 7 9 0 6Z" fill="'+['#7d2a22','#1f4a2c','#cfcab8'][n]+'"/>'
+        +'<g class="gb-argi" style="--t:'+(3.6+(i*7%5)*.55)+'s;--d:-'+(i*1.7+k*.9).toFixed(1)+'s"><circle cy="14" r="20" fill="url(#gb-g'+[1,3,2][n]+')"/>'
+        +'<path d="M0 6C-7 9-7 19 0 23C7 19 7 9 0 6Z" fill="'+['#e2382c','#2fa84f','#ffffff'][n]+'"/></g>'
+        +'<path d="M0 6C-7 9-7 19 0 23C7 19 7 9 0 6Z" fill="none" stroke="#151515" stroke-width="2"/><rect x="-4" y="-1" width="8" height="8" rx="1" fill="#151515"/></g>';
+    }
+  });
+  [[236,20],[540,8],[884,8]].forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#151515"/>'});
+  document.getElementById('gb-girlanda').innerHTML=g;
+})();
+</script>
   <script data-goatcounter="https://buzonziudadano.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
